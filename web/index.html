@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anvil</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23181b20'/%3E%3Cpath d='M5 10h17c3 0 5 1.5 6 4h-8v3c0 1.5.8 2.6 2 3.2V23H9v-2.8c1.2-.6 2-1.7 2-3.2v-3H9c-2 0-3.4-1.6-4-4z' fill='%23f59f00'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/sketcher.css">
+<link rel="stylesheet" href="/css/sim.css">
+<link rel="stylesheet" href="/css/claude.css">
+<link rel="stylesheet" href="/css/assembly.css">
+<link rel="stylesheet" href="/css/drawing.css">
+<script type="importmap">
+{ "imports": {
+    "three": "/vendor/three/three.module.js",
+    "three/lines/": "/vendor/three/lines/",
+    "three-mesh-bvh": "/vendor/three/three-mesh-bvh.js"
+} }
+</script>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand" title="Anvil">
+      <svg viewBox="0 0 32 32" width="22" height="22"><path d="M3 9h18c3.4 0 5.8 1.8 7 5h-9v3.2c0 1.8.9 3 2.3 3.7V24H8v-3.1c1.400-.7 2.300-1.900 2.300-3.700V14H7.500C5.300 14 3.700 12 3 9z" fill="currentColor"/></svg>
+    </div>
+    <button id="doc-name" class="doc-name" title="Document menu"></button>
+    <div class="tb-sep"></div>
+    <button class="tb-btn icon" id="btn-undo" title="Undo (Ctrl+Z)"></button>
+    <button class="tb-btn icon" id="btn-redo" title="Redo (Ctrl+Shift+Z)"></button>
+    <div class="tb-sep"></div>
+    <div id="mode-tabs" class="seg">
+      <button data-mode="model" class="on">Model</button>
+      <button data-mode="sim">Simulate</button>
+    </div>
+    <div class="tb-fill"></div>
+    <button class="tb-btn" id="btn-search" title="Search tools (S or Ctrl+K)"><span class="kbd">S</span> Search</button>
+    <button class="tb-btn icon" id="btn-theme" title="Light / dark"></button>
+    <button class="tb-btn claude" id="btn-claude" title="Claude (C)"></button>
+  </header>
+
+  <div id="ribbon"><div id="toolbar"></div></div>
+
+  <aside id="left">
+    <div id="left-scroll"></div>
+  </aside>
+
+  <main id="view">
+    <canvas id="gl"></canvas>
+    <div id="overlay"></div>
+    <div id="sheet" hidden></div>
+    <div id="dialog-host"></div>
+    <div id="viewcube"></div>
+    <div id="view-tools"></div>
+    <div id="hud"></div>
+    <div id="legend" hidden></div>
+    <div id="toasts"></div>
+  </main>
+
+  <aside id="right" hidden></aside>
+
+  <nav id="tabs"></nav>
+
+  <footer id="status">
+    <span id="status-left"></span>
+    <span class="fill"></span>
+    <span id="status-measure"></span>
+    <span id="status-right"></span>
+  </footer>
+</div>
+<div id="menu-host"></div>
+<div id="modal-host"></div>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

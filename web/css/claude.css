@@ -1,0 +1,88 @@
+/* Claude panel (right sidebar). Base .cl-* rules live in style.css; this file refines them. Light + dark via the CSS variables. */
+#right.cl { --cl: #d97757; --cl-soft: color-mix(in srgb, #d97757 13%, var(--panel)); }
+.tb-btn.claude.on { background: color-mix(in srgb, #d97757 14%, transparent); border-color: color-mix(in srgb, #d97757 60%, transparent); color: #d97757; }
+
+.cl-h { min-height: 42px; }
+.cl-h .cl-mark { display: inline-flex; color: var(--cl); }
+.cl-h .cl-mark svg { width: 17px; height: 17px; }
+.cl-h .cl-sub { color: var(--muted); font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; margin-left: -4px; }
+.cl-h button { flex: none; }
+.cl-h .cl-model { flex: none; height: 24px; max-width: 104px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--muted);
+  font: 500 11.5px var(--font); padding: 0 4px; cursor: pointer; outline: none; }
+.cl-h .cl-model:hover, .cl-h .cl-model:focus { color: var(--text); border-color: var(--cl); }
+.cl-h .cl-model[hidden] { display: none; }
+
+.cl-log { gap: 10px; scroll-behavior: auto; overflow-x: hidden; }
+.cl-msg { font-size: 13px; }
+.cl-msg.user { white-space: pre-wrap; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent); }
+.cl-msg.user .cl-usel { font-size: 11px; color: var(--muted); margin-bottom: 3px; display: flex; align-items: center; gap: 5px; white-space: normal; }
+.cl-msg.user .cl-usel::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--sel); flex: none; }
+.cl-msg.err { background: color-mix(in srgb, var(--err) 9%, transparent); border: 1px solid color-mix(in srgb, var(--err) 35%, transparent); border-radius: 8px; padding: 7px 10px; white-space: pre-wrap; }
+
+/* Claude's text: rendered Markdown */
+.cl-msg.ai { white-space: normal; line-height: 1.55; overflow-wrap: anywhere; }
+.cl-msg.ai > :first-child { margin-top: 0; } .cl-msg.ai > :last-child { margin-bottom: 0; }
+.cl-msg.ai p { margin: 0 0 8px; }
+.cl-msg.ai ul, .cl-msg.ai ol { margin: 0 0 8px; padding-left: 20px; }
+.cl-msg.ai li { margin: 2px 0; } .cl-msg.ai li.sub { margin-left: 16px; list-style-type: circle; }
+.cl-msg.ai .h { font-weight: 650; margin: 12px 0 5px; } .cl-msg.ai .h1, .cl-msg.ai .h2 { font-size: 14px; }
+.cl-msg.ai hr { border: 0; border-top: 1px solid var(--line2); margin: 10px 0; }
+.cl-msg.ai a { color: var(--accent); text-decoration: none; } .cl-msg.ai a:hover { text-decoration: underline; }
+.cl-msg.ai code { font: 12px var(--mono); background: var(--panel2); border: 1px solid var(--line2); padding: 0 4px; border-radius: 4px; white-space: pre-wrap; }
+.cl-msg.ai pre { margin: 0 0 8px; white-space: pre; max-height: 320px; overflow: auto; line-height: 1.45; }
+.cl-msg.ai table { border-collapse: collapse; margin: 0 0 8px; font-size: 12px; display: block; overflow-x: auto; max-width: 100%; }
+.cl-msg.ai th, .cl-msg.ai td { border: 1px solid var(--line); padding: 3px 7px; text-align: left; vertical-align: top; }
+.cl-msg.ai th { background: var(--panel2); font-weight: 600; }
+
+/* tool calls: one compact line each, click to expand */
+.cl-tool { font: 11.5px/1.45 var(--mono); color: var(--muted); border-left: 2px solid var(--line); padding-left: 8px; min-width: 0; }
+.cl-tool + .cl-tool { margin-top: -5px; }
+.cl-tool.err { border-left-color: var(--err); }
+.cl-tool-h { display: flex; align-items: center; gap: 6px; cursor: pointer; border-radius: 4px; padding: 1px 3px 1px 0; min-width: 0; }
+.cl-tool-h:hover { color: var(--text); background: var(--panel2); }
+.cl-tool-i { width: 13px; height: 13px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--ok); }
+.cl-tool-i svg { width: 12px; height: 12px; stroke-width: 2.4; } .cl-tool-i .spin { width: 10px; height: 10px; border-width: 1.5px; border-top-color: var(--cl); }
+.cl-tool.err .cl-tool-i { color: var(--err); } .cl-tool.cut .cl-tool-i { color: var(--faint); }
+.cl-tool-s { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); opacity: .86; }
+.cl-tool-r { flex: 1 1 0; min-width: 34px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-tool.err .cl-tool-r { color: var(--err); }
+.cl-tool-c { flex: none; display: inline-flex; opacity: 0; transition: transform .12s; } .cl-tool-c svg { width: 12px; height: 12px; }
+.cl-tool-h:hover .cl-tool-c, .cl-tool.open .cl-tool-c { opacity: .7; } .cl-tool.open .cl-tool-c { transform: rotate(180deg); }
+.cl-tool-d { display: none; margin: 4px 0 6px; } .cl-tool.open .cl-tool-d { display: block; }
+.cl-tool.writing .cl-tool-s { opacity: .6; }
+/* the steps of a batch, listed as Claude writes them */
+.cl-steps { margin: 1px 0 2px 19px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.cl-steps:empty, .cl-tool:not(.run):not(.open) .cl-steps { display: none; }      /* once it has run, the steps fold into the row */
+.cl-steps > div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-steps > div::before { content: "· "; color: var(--faint); }
+.cl-tool-n { color: var(--faint); margin-bottom: 3px; }
+.cl-tool-d pre { margin: 0 0 4px; background: var(--panel2); border: 1px solid var(--line2); border-radius: 6px; padding: 6px 8px; font: 11px/1.45 var(--mono); color: var(--text);
+  white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto; user-select: text; }
+.cl-tool-d pre.res { border-left: 2px solid var(--ok); } .cl-tool.err .cl-tool-d pre.res { border-left-color: var(--err); }
+.cl-shot { display: block; margin: 5px 0 3px; max-width: 100%; max-height: 210px; border: 1px solid var(--line); border-radius: 7px; cursor: zoom-in; background: var(--panel2); }
+
+.cl-status { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; min-height: 18px; }
+.cl-status .spin { border-top-color: var(--cl); flex: none; }
+.cl-status .cl-secs { color: var(--faint); font-variant-numeric: tabular-nums; margin-left: auto; }
+.cl-meta { color: var(--faint); font-size: 11px; margin-top: -4px; }
+
+/* empty state */
+.cl-empty { padding: 4px 2px; line-height: 1.5; }
+.cl-empty .cl-hello { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 14px; margin-bottom: 6px; }
+.cl-empty .cl-hello svg { width: 18px; height: 18px; color: var(--cl); }
+.cl-empty .sug { margin-top: 7px; background: var(--panel); transition: border-color .12s, background .12s; }
+.cl-empty .sug:first-of-type { margin-top: 12px; }
+.cl-empty .sug:hover { border-color: var(--cl); background: var(--cl-soft); }
+
+/* selection chips + input */
+.cl-ctx { padding: 7px 12px 0; align-items: center; border-top: 1px solid var(--line2); }
+.cl-ctx[hidden] { display: none; }
+.cl-ctx .cl-ctx-l { color: var(--faint); font-size: 11px; margin-right: 2px; }
+.cl-ctx .chip button svg { width: 10px; height: 10px; }
+.cl-ctx:not([hidden]) + .cl-in { border-top: 0; padding-top: 7px; }
+.cl-in textarea { font-size: 13px; overflow-y: auto; }
+.cl-in textarea::placeholder { color: var(--faint); }
+.cl-in button { transition: background .12s, opacity .12s; }
+.cl-in button:hover { background: #c96a4b; }
+.cl-in button.stop { background: var(--text); color: var(--panel); }
+.cl-in button.stop:hover { background: var(--err); color: #fff; }

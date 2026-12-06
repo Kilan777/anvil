@@ -1,0 +1,26 @@
+// Icons for sketch tools: name -> SVG inner markup (24x24 viewBox, stroke = currentColor, 1.7 wide, no fill).
+// Merged into icons.js; an entry here overrides one of the same name there.
+export default {
+  ellipse: '<ellipse cx="12" cy="12" rx="9" ry="5.500"/><circle cx="12" cy="12" r="1.300" fill="currentColor"/>',
+  skchamfer: '<path d="M4 20v-9l7-7h9"/><circle cx="4" cy="11" r="1.300" fill="currentColor"/><circle cx="11" cy="4" r="1.300" fill="currentColor"/>',
+  extend: '<path d="M19 4v16"/><path d="M4 12h7"/><path d="M11 12h8" stroke-dasharray="2 2.200"/><path d="M14.500 9l3 3-3 3"/>',
+  sklpattern: '<circle cx="5" cy="12" r="2.600"/><circle cx="12" cy="12" r="2.600" opacity=".7"/><circle cx="19" cy="12" r="2.600" opacity=".45"/>',
+  skcpattern: '<circle cx="12" cy="12" r="1.100" fill="currentColor"/><circle cx="12" cy="5" r="2.400"/><circle cx="18.100" cy="15.500" r="2.400" opacity=".7"/><circle cx="5.900" cy="15.500" r="2.400" opacity=".45"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="1.500"/><path d="M16 8V5.500A1.500 1.500 0 0 0 14.500 4h-9A1.500 1.500 0 0 0 4 5.500v9A1.500 1.500 0 0 0 5.500 16H8"/>',
+  paste: '<rect x="5" y="5" width="14" height="16" rx="1.500"/><path d="M9 5V3.500h6V5"/><path d="M9 11h6M9 15h6"/>',
+  tline: '<circle cx="6.500" cy="15.500" r="4"/><circle cx="18" cy="9" r="2.500"/><path d="M4.500 12L17 6.700"/>',
+  rect3: '<path d="M4 14l10-9 6 6.500-10 9z"/><circle cx="4" cy="14" r="1.300" fill="currentColor"/><circle cx="14" cy="5" r="1.300" fill="currentColor"/><circle cx="20" cy="11.500" r="1.300" fill="currentColor"/>',
+  circle3: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="1.400" fill="currentColor"/><circle cx="5.100" cy="16" r="1.400" fill="currentColor"/><circle cx="18.900" cy="16" r="1.400" fill="currentColor"/>',
+  conic: '<path d="M4 19C7 9 14 5 20 5"/><path d="M4 19L8 5h12" stroke-dasharray="2 2.200" opacity=".6"/><circle cx="8" cy="5" r="1.300" fill="currentColor"/>',
+  cpolygon: '<circle cx="12" cy="12" r="5.500" stroke-dasharray="2 2.200" opacity=".7"/><path d="M12 4.600l6.400 3.700v7.400L12 19.400l-6.400-3.700V8.300z"/>',
+  slotarc: '<path d="M4.500 17.500A11 11 0 0 1 17.500 4.500"/><path d="M8.600 19.400A7 7 0 0 1 19.400 8.600"/><path d="M4.500 17.500a2.200 2.200 0 0 0 4.100 1.900"/><path d="M17.500 4.500a2.200 2.200 0 0 1 1.900 4.100"/>',
+  bezier: '<path d="M4 18C6 6 16 20 20 6"/><path d="M4 18L6.500 8M20 6l-2.500 10" stroke-dasharray="2 2.200" opacity=".6"/><rect x="5.300" y="6.800" width="2.400" height="2.400" fill="currentColor" stroke="none"/><rect x="16.300" y="14.800" width="2.400" height="2.400" fill="currentColor" stroke="none"/>',
+  dxf: '<path d="M6 3.500h8l4 4V20.500H6z"/><path d="M14 3.500v4h4"/><path d="M9 16.500l2.500-5 2.500 5M9.800 15h3.400"/>',
+  image: '<rect x="3.500" y="5" width="17" height="14" rx="1.500"/><circle cx="8.500" cy="10" r="1.600"/><path d="M4 17l5-4.500 3.500 3 3-2.500 4.500 4"/>',
+  split: '<path d="M3.500 17C8 17 9 8 12 8s4 9 8.500 9" opacity=".0"/><path d="M3.500 12h6.300M14.200 12h6.300"/><path d="M12 5v14" stroke-dasharray="2 2.200"/><circle cx="9.800" cy="12" r="1.300" fill="currentColor"/><circle cx="14.200" cy="12" r="1.300" fill="currentColor"/>',
+  quadrant: '<circle cx="12" cy="12" r="7.500"/><path d="M12 12h7.500" stroke-dasharray="2 2.200" opacity=".6"/><path d="M19.500 9.200l2.800 2.800-2.800 2.800-2.800-2.800z" fill="currentColor" stroke="none"/>',
+  normal: '<path d="M3.500 18.500C7 11 17 11 20.500 18.500"/><path d="M12 13V3.500"/><path d="M12 10.500h2.500V13" opacity=".7"/>',
+  curvature: '<path d="M3.500 18.500C3.500 9 10 5 13 5"/><path d="M13 5c4 0 7.500 3 7.500 7.500"/><circle cx="13" cy="5" r="1.400" fill="currentColor"/><path d="M13 5v6" stroke-dasharray="2 2.200" opacity=".6"/>',
+  pierce: '<path d="M4 15.500l8-3.500 8 3.500-8 3.500z"/><path d="M12 3.500v8.500M12 19.500v1.500"/><circle cx="12" cy="15.500" r="1.400" fill="currentColor"/>',
+  filter: '<path d="M4 5.500h16l-6 7v6l-4-2v-4z"/>',
+};

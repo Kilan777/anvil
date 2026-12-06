@@ -1,0 +1,106 @@
+/* Sketch editor (web/js/sketcher.js): toolbar, overlay canvas, dimension labels, glyphs, panel. */
+#toolbar.sk .tool { padding: 0 5px; }
+#toolbar.sk .tool.grp { padding-right: 1px; gap: 0; }
+#toolbar.sk .tool .caret { font-size: 9px; line-height: 28px; color: var(--muted); padding: 0 3px 0 2px; }
+#toolbar.sk .tool .caret:hover { color: var(--accent); }
+#toolbar.sk .tool .lbl { font-size: 12px; margin-left: -1px; padding-right: 2px; }
+
+.sk-canvas { left: 0; top: 0; pointer-events: none; }
+.sk-labels { inset: 0; pointer-events: none; }
+#overlay.sk-drawing .sk-dim, #overlay.sk-drawing .sk-glyph { pointer-events: none; }
+
+/* dimension values: plain text on the drawing, a frame only when touched */
+.sk-dim { font: 12px/16px var(--font); font-variant-numeric: tabular-nums; letter-spacing: .01em; padding: 0 3px; border: 1px solid transparent; border-radius: 3px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent); color: var(--text); box-shadow: none; z-index: 2; cursor: default; }
+.sk-dim:hover { border-color: var(--line); background: var(--panel); }
+.sk-dim.sel { border-color: var(--sel); background: var(--sel-soft); z-index: 3; }
+.sk-dim.driven { color: var(--muted); border-style: solid; border-color: transparent; }
+.sk-dim.driven:hover { border-color: var(--line); }
+.sk-dim.bad { color: var(--err); border-color: transparent; }
+.sk-dim.editing { border-color: var(--accent); background: var(--panel); padding: 0 2px; z-index: 5; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
+.sk-dim.pv { pointer-events: none; color: var(--accent); background: color-mix(in srgb, var(--panel) 88%, transparent); border-color: var(--accent); transform: translate(-50%, -50%); }
+.sk-dim input { color: var(--text); font: 12px var(--mono); }
+
+/* constraint glyphs: small and quiet until hovered */
+.sk-glyph { width: 14px; height: 14px; border-radius: 2px; border: 1px solid color-mix(in srgb, var(--line) 80%, transparent); background: color-mix(in srgb, var(--panel) 78%, transparent);
+  color: var(--muted); font: 600 8.5px/1 var(--font); z-index: 1; cursor: default; opacity: .9; }
+.sk-glyph svg { width: 10px; height: 10px; stroke-width: 2.1; }
+.sk-glyph:hover, .sk-glyph.sel { border-color: var(--sel); color: var(--text); background: var(--sel-soft); opacity: 1; z-index: 4; }
+.sk-glyph.bad { color: var(--err); border-color: var(--err); opacity: 1; }
+
+/* what a click would add: the constraint symbols next to the cursor */
+.sk-snaptags { display: flex; gap: 2px; pointer-events: none; z-index: 6; }
+.sk-snaptags[hidden] { display: none; }
+.sk-snaptags .sk-glyph { position: static; transform: none; width: 16px; height: 16px; opacity: 1; border-color: var(--sel); background: var(--panel); color: var(--text);
+  font-size: 9.5px; box-shadow: 0 1px 2px rgba(0, 0, 0, .18); }
+.sk-snaptags .sk-glyph svg { width: 11px; height: 11px; }
+
+.sk-readout { pointer-events: none; background: color-mix(in srgb, var(--panel) 92%, transparent); color: var(--text); border: 1px solid var(--line); font: 11.5px var(--font);
+  font-variant-numeric: tabular-nums; padding: 1px 6px; border-radius: 3px; white-space: nowrap; z-index: 6; }
+.sk-typed { display: flex; align-items: center; gap: 6px; background: var(--panel); border: 1px solid var(--accent); border-radius: 4px; padding: 2px 7px;
+  box-shadow: var(--shadow); pointer-events: auto; z-index: 7; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.sk-typed input { width: 92px; border: 0; outline: none; background: none; font: 12.5px var(--mono); color: var(--text); }
+
+.dlg.sk-panel { width: 296px; }
+.sk-status { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+.sk-status .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+.sk-status.ok { color: var(--ok); }
+.sk-status.bad { color: var(--err); }
+.sk-status.empty { color: var(--muted); }
+.sk-hint { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.sk-opts:empty { display: none; }
+.sk-opts { display: flex; flex-direction: column; gap: 6px; }
+.sk-opts .fld.row { display: flex; flex-direction: row; align-items: center; gap: 8px; }
+.sk-opts .fld.row label { margin: 0; flex: none; width: 92px; }
+.sk-opts .fld.row input[type=text] { flex: 1; min-width: 0; }
+.sk-opts .fld.row.chk label { width: auto; }
+.sk-opts .btns { display: flex; gap: 6px; justify-content: flex-end; margin-top: 2px; }
+.sk-opts .btns button { height: 24px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); font-size: 12px; }
+.sk-opts .btns button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sk-opts .btns button:hover { filter: brightness(1.06); }
+.sk-note { font-size: 11.5px; color: var(--warn); }
+
+/* typed values while drawing: the hint that Tab goes to the next one */
+.sk-typed .tab { font-size: 10px; color: var(--muted); opacity: .8; padding-left: 2px; }
+
+/* pattern labels ("4 × 90°"): look like a dimension, a little quieter */
+.sk-dim.pat { color: var(--muted); cursor: default; }
+.sk-dim.pat:hover, .sk-dim.pat.sel { color: var(--text); }
+
+/* panel: selection filter, properties of the selected text / conic / picture */
+.sk-filter { display: flex; align-items: center; gap: 4px; }
+.sk-filter .ico { display: inline-flex; color: var(--muted); margin-right: 2px; }
+.sk-filter .ico svg { width: 13px; height: 13px; }
+.sk-chip { height: 20px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--line); background: none; color: var(--muted); font-size: 11px; line-height: 18px; }
+.sk-chip.on { background: var(--sel-soft); border-color: color-mix(in srgb, var(--sel) 55%, var(--line)); color: var(--text); }
+.sk-chip:hover { border-color: var(--accent); }
+.sk-opts select.expr { flex: 1; min-width: 0; height: 24px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--text); font-size: 12px; padding: 0 4px; }
+.sk-opts input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
+.sk-opts .sk-chk { display: inline-flex; align-items: center; gap: 5px; width: auto; margin: 0 12px 0 0; font-size: 12px; color: var(--text); }
+.sk-opts .fld.row.chk { padding-left: 100px; }
+.sk-note.quiet { color: var(--muted); line-height: 1.4; }
+.sk-wide { height: 24px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); font-size: 12px; text-align: left; }
+.sk-wide:hover { border-color: var(--accent); }
+
+/* panel: what conflicts, and the constraints on the selection */
+.sk-lists:empty { display: none; }
+.sk-lists { display: flex; flex-direction: column; gap: 3px; margin-top: 2px; }
+.sk-lhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: none; padding-top: 4px; border-top: 1px solid var(--line); }
+.sk-lhead.bad { color: var(--err); }
+.sk-lhead .lnk { border: 0; background: none; color: var(--accent); font-size: 11px; padding: 0; cursor: pointer; }
+.sk-lhead .lnk:hover { text-decoration: underline; }
+.sk-clist { display: flex; flex-direction: column; max-height: 168px; overflow-y: auto; margin: 0 -4px; }
+.sk-crow { display: flex; align-items: center; gap: 6px; padding: 2px 4px; border-radius: 3px; font-size: 11.5px; line-height: 16px; color: var(--text); cursor: default; }
+.sk-crow:hover { background: var(--sel-soft); }
+.sk-crow.sel { background: var(--sel-soft); box-shadow: inset 2px 0 0 var(--sel); }
+.sk-crow.bad .g, .sk-crow.bad b { color: var(--err); }
+.sk-crow .g { flex: none; width: 14px; height: 14px; display: inline-flex; align-items: center; justify-content: center; color: var(--muted); font: 600 9px/1 var(--font); }
+.sk-crow .g svg { width: 11px; height: 11px; stroke-width: 2; }
+.sk-crow .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sk-crow .t b { font-weight: 600; }
+.sk-crow .t i { font-style: normal; color: var(--muted); }
+.sk-crow .x { flex: none; width: 18px; height: 18px; border: 0; border-radius: 3px; background: none; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; opacity: 0; }
+.sk-crow:hover .x { opacity: 1; }
+.sk-crow .x:hover { background: color-mix(in srgb, var(--err) 14%, transparent); color: var(--err); }
+.sk-crow .x svg { width: 11px; height: 11px; }
+.sk-crow.more { color: var(--muted); padding-left: 24px; }

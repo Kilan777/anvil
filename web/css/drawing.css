@@ -1,0 +1,79 @@
+/* Drawing workspace (web/js/drawing.js): the sheet, its tools and panels. Colours come from style.css; the sheet itself
+   is always black ink on white paper, like a print. */
+#sheet { background: var(--bg); }
+.dw-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: default; touch-action: none; }
+.dw-svg.tool { cursor: crosshair; }
+.dw-svg.panning { cursor: grabbing; }
+.dw-svg.moving { cursor: move; }
+.dw-paper { fill: #fff; stroke: #b9bec6; stroke-width: calc(var(--dw-px, 1) * 1px); filter: drop-shadow(0 calc(var(--dw-px, 1) * 2px) calc(var(--dw-px, 1) * 5px) rgba(20, 24, 32, .22)); }
+.dw-svg text { font-family: Helvetica, Arial, "Liberation Sans", sans-serif; stroke: none; fill: #000; user-select: none; pointer-events: none; }
+.dw-svg path { fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; }
+.dw-svg path.fill { fill: #000; stroke: none; }
+.dw-svg .l-missing { stroke: #c62828; } .dw-svg text.l-missing { fill: #c62828; }
+.dw-svg .l-caption { fill: #333; }
+.dw-svg .l-tangent { stroke: #555; }
+
+/* views and annotations as things you can point at */
+.dw-view .hit { fill: transparent; stroke: none; pointer-events: all; }
+.dw-view .box { fill: none; stroke: none; pointer-events: none; }
+.dw-view.hov .box { stroke: var(--accent); stroke-opacity: .45; stroke-dasharray: none; }
+.dw-view.sel .box { stroke: var(--accent); stroke-opacity: 1; }
+.dw-view.err .box { stroke: var(--err); }
+.dw-svg.tool .dw-view .hit, .dw-svg.tool .dw-item .hit { pointer-events: none; }
+.dw-item .hit { stroke: transparent; fill: none; pointer-events: stroke; }
+.dw-item .hitbox { fill: transparent; stroke: none; pointer-events: all; }
+.dw-item.hov path:not(.hit), .dw-item.sel path:not(.hit) { stroke: var(--accent); }
+.dw-item.hov path.fill, .dw-item.sel path.fill { fill: var(--accent); stroke: none; }
+.dw-item.hov text, .dw-item.sel text { fill: var(--accent); }
+.dw-item.lost path:not(.hit) { stroke: var(--err); } .dw-item.lost path.fill { fill: var(--err); } .dw-item.lost text { fill: var(--err); }
+.dw-title .hit { fill: transparent; pointer-events: all; }
+.dw-title.hov .hit { fill: var(--accent); fill-opacity: .06; }
+
+/* previews, snaps, tool feedback */
+.dw-ov path { stroke: var(--accent); } .dw-ov path.fill { fill: var(--accent); stroke: none; } .dw-ov text { fill: var(--accent); }
+.dw-ov .ghost { fill: var(--accent); fill-opacity: .06; stroke: var(--accent); stroke-dasharray: none; }
+.dw-ov .snap { fill: #fff; stroke: var(--sel); }
+.dw-ov .picked { fill: var(--sel); stroke: var(--sel); }
+.dw-ov .hl { stroke: var(--sel); fill: none; }
+.dw-ov .guide { stroke: var(--accent); stroke-opacity: .6; }
+
+.dw-hint { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow); padding: 5px 12px; font-size: 12px; color: var(--muted); pointer-events: none; white-space: nowrap; z-index: 6; }
+.dw-hint b { color: var(--text); font-weight: 600; }
+.dw-empty { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); text-align: center; color: var(--muted); display: flex; flex-direction: column; gap: 6px; max-width: 420px; z-index: 5; background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1px solid var(--line); border-radius: 6px; padding: 14px 22px; }
+.dw-empty b { color: var(--text); font-size: 15px; }
+.dw-empty a { color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+body.headless .dw-empty { display: none; }
+.dw-zoom { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 4px; z-index: 6; }
+.dw-zoom button { width: 28px; height: 28px; border: 1px solid var(--line); background: var(--panel); border-radius: 4px; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.dw-zoom button:hover { color: var(--text); border-color: var(--faint); } .dw-zoom svg { width: 16px; height: 16px; }
+
+/* left panel */
+.row.dw-sel { background: var(--sel-soft); }
+.row.dw-cur { font-weight: 600; }
+.row.dw-row .act { display: inline-flex; visibility: hidden; border: 0; background: none; color: var(--muted); width: 20px; height: 20px; border-radius: 4px; align-items: center; justify-content: center; padding: 0; }
+.row.dw-row:hover .act { visibility: visible; } .row.dw-row .act:hover { background: var(--panel); color: var(--text); }
+.row.dw-row .act svg { width: 14px; height: 14px; }
+.row.dw-row .ms { font: 10.5px var(--mono); color: var(--faint); }
+.row.dw-row.sub2 { padding-left: 40px; }
+.row.dw-row .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; } .row.dw-row .dot.error { background: var(--err); } .row.dw-row .dot.warn { background: var(--warn); }
+
+/* dialogs */
+.dw-form { display: flex; flex-direction: column; gap: 9px; }
+.dw-form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; }
+.dw-form textarea { height: 86px; font: 12.5px/1.4 var(--font); white-space: pre-wrap; }
+.dw-form .hint { font-size: 11.5px; color: var(--faint); }
+.dw-src { display: flex; flex-direction: column; max-height: 34vh; overflow-y: auto; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
+.dw-src-h, .dw-src-p { display: flex; align-items: center; gap: 7px; height: 25px; padding: 0 8px; font-size: 12.5px; white-space: nowrap; cursor: default; }
+.dw-src-h { background: var(--panel2); border-bottom: 1px solid var(--line2); font-weight: 600; }
+.dw-src-h:not(:first-child) { border-top: 1px solid var(--line2); }
+.dw-src-h svg { width: 14px; height: 14px; color: var(--muted); flex: none; }
+.dw-src-h .cnt { margin-left: auto; color: var(--faint); font-weight: 400; font-size: 11.5px; }
+.dw-src-p { padding-left: 28px; }
+.dw-src-p:hover, .dw-src-h:hover { background: var(--panel2); }
+.dw-src-p.on, .dw-src-h.on { background: var(--sel-soft); }
+.dw-orient { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.dw-orient button { height: 26px; border: 1px solid var(--line); background: var(--panel); border-radius: 4px; font-size: 12px; }
+.dw-orient button:hover { border-color: var(--faint); }
+.dw-orient button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+@media print { body.dw-printing > *:not(.dw-print) { display: none !important; } }

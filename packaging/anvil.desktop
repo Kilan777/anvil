@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Anvil
+Comment=Local parametric CAD with simulation and Claude built in
+# Replace HOME_DIR with your home folder when you copy this to ~/.local/share/applications/
+Exec=HOME_DIR/anvil/.venv/bin/anvil %f
+Icon=HOME_DIR/anvil/packaging/anvil.svg
+Terminal=false
+Categories=Graphics;Engineering;3DGraphics;
+MimeType=application/x-anvil;
+StartupWMClass=anvil
